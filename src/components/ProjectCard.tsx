@@ -9,20 +9,12 @@ export function ProjectCard({
   featured?: boolean
 }) {
   return (
-    <a
+    <article
       className={`project-card ${featured ? 'project-card--featured' : ''}`}
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
     >
       <div className="project-card__visual">
         {project.image ? (
           <img
-            className={
-              project.imageSurface === 'dark'
-                ? 'project-card__logo--dark'
-                : undefined
-            }
             src={project.image}
             width="64"
             height="64"
@@ -45,12 +37,31 @@ export function ProjectCard({
             ))}
           </div>
         </div>
-        <span className="project-card__cta">
-          {project.cta}
-          <ArrowUpRight size={16} aria-hidden="true" />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </span>
+        <div className="project-card__actions">
+          <a
+            className="project-card__cta"
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {project.cta}
+            <ArrowUpRight size={16} aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {project.androidHref && (
+            <a
+              className="project-card__cta"
+              href={project.androidHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get it on Google Play
+              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
-    </a>
+    </article>
   )
 }

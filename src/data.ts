@@ -67,13 +67,13 @@ export const highlights: Highlight[] = [
   },
 ]
 
-import astralcalcLogo from './assets/astralcalc_logo.png'
 import queuewingLogo from './assets/queuewing-logo.svg'
 import lifebinderLogo from './assets/lifebinder-logo.svg'
-import gymlogLogo from './assets/gymlog_logo.png'
-import bumpsyncLogo from './assets/bumpsync_logo.png'
 import librapixLogo from './assets/librapix_logo.png'
 import doorakLogo from './assets/doorak-logo.png'
+import pixelcraftLogo from './assets/pixelcraft-logo.png'
+import termcraftLogo from './assets/termcraft-logo.png'
+import moviemakerLogo from './assets/moviemaker-logo.png'
 
 export type Project = {
   name: string
@@ -82,8 +82,9 @@ export type Project = {
   href: string
   cta: string
   tags: string[]
+  category: 'saas' | 'foss'
+  androidHref?: string
   badge?: string
-  imageSurface?: 'dark'
   image?: string
   icon?: LucideIcon // fallback mark when a project has no logo image
 }
@@ -91,6 +92,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'QueueWing',
+    category: 'saas',
     tagline: 'Manage queues in real time',
     description:
       'Real-time queue management with QR tickets, live displays, and multi-clerk support — turn waiting lines into smooth, trackable flows.',
@@ -101,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     name: 'LifeBinder',
+    category: 'saas',
     tagline: 'Keep tasks, plans, and knowledge together',
     description:
       'One place for your tasks, agenda, Vault knowledge, workspaces, and notifications — everything that runs your day, finally together.',
@@ -111,58 +114,64 @@ export const projects: Project[] = [
   },
   {
     name: 'Doorak',
+    category: 'saas',
     tagline: 'Give customers a calmer way to wait',
     description:
       'A calmer digital waiting experience for cafés, restaurants, food trucks, and service counters.',
     href: 'https://doorak.astralhive.om/',
     cta: 'Visit Doorak',
-    tags: ['Web', 'Queue management'],
+    tags: ['SaaS', 'Web', 'Queue management'],
     image: doorakLogo,
   },
   {
-    name: 'AstralCalc',
-    tagline: 'Calculate & convert, anywhere',
-    description:
-      'A comprehensive calculation and conversion app for Android — fast, clean, and packed with the tools you actually reach for.',
-    href: 'https://play.google.com/store/apps/details?id=com.ahs.astralcalc',
-    cta: 'Get it on Google Play',
-    tags: ['Android', 'Utility'],
-    image: astralcalcLogo,
-    imageSurface: 'dark',
-  },
-  {
-    name: 'GymLog',
-    tagline: 'Track every workout',
-    description:
-      'A comprehensive workout tracker for Android — log your sessions, monitor progress, and analyze your gym activity over time.',
-    href: 'https://play.google.com/store/apps/details?id=com.ahs.gymlog',
-    cta: 'Get it on Google Play',
-    tags: ['Android', 'Fitness'],
-    image: gymlogLogo,
-  },
-  {
-    name: 'BumpSync',
-    tagline: 'Your pregnancy companion',
-    description:
-      'A pregnancy tracking app designed to support expecting parents through every stage of the journey.',
-    href: 'https://play.google.com/store/apps/details?id=com.ahs.bumpsync',
-    cta: 'Get it on Google Play',
-    tags: ['Android', 'Health'],
-    badge: 'Coming soon',
-    image: bumpsyncLogo,
-  },
-  {
     name: 'LibraPix',
-    tagline: 'Browse local media, untouched',
+    category: 'foss',
+    tagline: 'Your screenshots and recordings. One local library.',
     description:
-      'A cross-platform desktop app for browsing and managing local screenshots and recordings — without ever modifying the original files. Open source, built in Rust.',
+      'Browse screenshots and recordings in a gallery or timeline, organize them with tags, and create vertical shorts. Your original files stay untouched.',
     href: 'https://github.com/asad-albadi/LibraPix',
     cta: 'View on GitHub',
-    tags: ['Desktop', 'Rust', 'Open source'],
+    tags: ['Windows', 'Linux', 'Rust'],
     image: librapixLogo,
   },
   {
+    name: 'PixelCraft',
+    category: 'foss',
+    tagline: 'Pixel art and animation, on desktop and Android',
+    description:
+      'Draw pixel art, animate sprites frame by frame, and build with tiles. Editable layers and palettes travel with you, from the desktop editor to the Android app.',
+    href: 'https://github.com/asad-albadi/PixelCraft',
+    cta: 'View on GitHub',
+    androidHref: 'https://play.google.com/store/apps/details?id=om.astralhive.pixelcraft',
+    tags: ['Desktop', 'Android', 'Rust'],
+    image: pixelcraftLogo,
+  },
+  {
+    name: 'TermCraft',
+    category: 'foss',
+    tagline: 'One workspace for local and remote work',
+    description:
+      'Bring local terminals, SSH sessions, remote desktops, and file transfers together. Organize connections and keep everyday tools close in a native desktop workspace.',
+    href: 'https://github.com/asad-albadi/TermCraft',
+    cta: 'View on GitHub',
+    tags: ['Desktop', 'Rust'],
+    badge: 'Early alpha',
+    image: termcraftLogo,
+  },
+  {
+    name: 'MovieMaker.rs',
+    category: 'foss',
+    tagline: 'Keeping the Windows XP Movie Maker spirit alive',
+    description:
+      'A modern Rust project carrying forward the familiar Windows XP Movie Maker experience. Arrange clips on a storyboard, add music and titles, open supported legacy projects, and export your movie.',
+    href: 'https://github.com/asad-albadi/MovieMaker.rs',
+    cta: 'View on GitHub',
+    tags: ['Windows', 'Linux', 'Rust'],
+    image: moviemakerLogo,
+  },
+  {
     name: 'streamdock-n3',
+    category: 'foss',
     tagline: 'Stream Dock N3 on Linux',
     description:
       'A Linux controller and diagnostics tool for the FHOOU / Mirabox Stream Dock N3 macro pad. Open source, built in Python.',
@@ -172,6 +181,9 @@ export const projects: Project[] = [
     icon: LayoutGrid,
   },
 ]
+
+export const saasProjects = projects.filter((project) => project.category === 'saas')
+export const fossProjects = projects.filter((project) => project.category === 'foss')
 
 export const social = {
   linktree: 'https://linktr.ee/astralhive',

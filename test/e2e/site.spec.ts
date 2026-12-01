@@ -35,35 +35,43 @@ test('mobile menu supports Escape, navigation and viewport changes', async ({
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('preserves product inventory and working section destinations', async ({
-  page,
-}) => {
+test('separates business platforms from FOSS with working project destinations', async ({ page }) => {
   await page.goto('/')
+  const saas = page.getByRole('region', { name: 'Astral Hive SaaS platforms' })
+  const foss = page.getByRole('region', { name: 'Astral Hive FOSS contributions' })
+  await expect(saas).toBeVisible()
+  await expect(foss).toBeVisible()
+  await expect(saas.getByRole('article')).toHaveCount(3)
+  await expect(foss.getByRole('article')).toHaveCount(5)
   const destinations = [
-    ['QueueWing', 'https://queuewing.com/'],
-    ['LifeBinder', 'https://lifebinder.astralhive.net/'],
-    [
-      'AstralCalc',
-      'https://play.google.com/store/apps/details?id=com.ahs.astralcalc',
-    ],
-    ['GymLog', 'https://play.google.com/store/apps/details?id=com.ahs.gymlog'],
-    [
-      'BumpSync',
-      'https://play.google.com/store/apps/details?id=com.ahs.bumpsync',
-    ],
-    ['LibraPix', 'https://github.com/asad-albadi/LibraPix'],
-    ['streamdock-n3', 'https://github.com/asad-albadi/streamdock-n3'],
-  ]
-  for (const [name, href] of destinations) {
-    const card = page
-      .locator('#work a')
-      .filter({ has: page.getByRole('heading', { name, exact: true }) })
-    await expect(card).toHaveAttribute('href', href)
+    [saas, 'QueueWing', 'https://queuewing.com/'],
+    [saas, 'LifeBinder', 'https://stag.lifebinder.me/'],
+    [saas, 'Doorak', 'https://doorak.astralhive.om/'],
+    [foss, 'LibraPix', 'https://github.com/asad-albadi/LibraPix'],
+    [foss, 'PixelCraft', 'https://github.com/asad-albadi/PixelCraft'],
+    [foss, 'TermCraft', 'https://github.com/asad-albadi/TermCraft'],
+    [foss, 'MovieMaker.rs', 'https://github.com/asad-albadi/MovieMaker.rs'],
+    [foss, 'streamdock-n3', 'https://github.com/asad-albadi/streamdock-n3'],
+  ] as const
+  for (const [region, name, href] of destinations) {
+    const card = region.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
+    await expect(card.locator('a').first()).toHaveAttribute('href', href)
   }
-  await expect(page.locator('#work')).toContainText('Coming soon')
+  for (const name of ['AstralCalc', 'BumpSync', 'GymLog']) {
+    await expect(page.locator('#work').getByRole('heading', { name, exact: true })).toHaveCount(0)
+  }
   for (const id of ['top', 'services', 'work', 'about', 'contact']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1)
   }
+})
+
+test('PixelCraft offers Android installation separately from its source code', async ({ page }) => {
+  await page.goto('/')
+  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'PixelCraft', exact: true }) })
+  await expect(card.getByRole('link', { name: /Google Play/ })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=om.astralhive.pixelcraft')
+  await expect(card).toContainText('Android')
+  const movieMaker = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'MovieMaker.rs', exact: true }) })
+  await expect(movieMaker).toContainText('Windows XP')
 })
 
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {

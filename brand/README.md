@@ -1,5 +1,11 @@
 # Astral Hive brand kit
 
+## Current asset release — December 1, 2026
+
+The exports supplied in `Proton Drive Download - 2026-12-01.zip` replace the earlier logos, patterns, icons, and social images. This release takes precedence over the older board-derived export descriptions below. It includes native SVG paths, outlined wordmark typography, PNG exports, and editable `.vectorcraft` masters.
+
+Use these supplied exports directly. The legacy build scripts below recreate the older artwork; do not run them over this release. Run `npm run brand:sync` to publish the current exports to the website's public assets and regenerate optimized WebP patterns.
+
 Start with [the brand guidelines](astral-hive-brand-guidelines.md). The four reference boards—`brand_assets.png`, `brand_patterns.png`, `logo_direction.png`, and `og_social_cards.png`—are the visual source of truth. This folder is the ready-to-use digital handoff.
 
 ## Asset index

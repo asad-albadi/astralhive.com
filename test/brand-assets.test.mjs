@@ -79,7 +79,7 @@ test('banner strip preserves geometric proportions instead of force-stretching',
   assert.match(script, /-extent.*1600x400/);
 });
 
-test('SVG logo exports embed the approved board artwork instead of reconstructed paths', async () => {
+test('SVG logo exports preserve the supplied vector artwork', async () => {
   const assets = [
     'brand/logos/astral-hive-monogram-black.svg',
     'brand/logos/astral-hive-monogram-violet.svg',
@@ -89,17 +89,18 @@ test('SVG logo exports embed the approved board artwork instead of reconstructed
   const sources = await Promise.all(assets.map((asset) => readFile(new URL(asset, root), 'utf8')));
 
   for (const source of sources) {
-    assert.match(source, /href="data:image\/png;base64,/);
-    assert.doesNotMatch(source, /<path|VTracer/);
+    assert.match(source, /<svg\b/);
+    assert.match(source, /<path\b/);
+    assert.doesNotMatch(source, /<image\b|<text\b/);
   }
 });
 
-test('wordmark SVG exports embed the approved lockup instead of substituting its typography', async () => {
+test('wordmark SVG exports preserve outlined typography without font dependencies', async () => {
   const assets = ['brand/logos/astral-hive-wordmark-navy.svg', 'brand/logos/astral-hive-wordmark-white.svg'];
   const sources = await Promise.all(assets.map((asset) => readFile(new URL(asset, root), 'utf8')));
 
   for (const source of sources) {
-    assert.match(source, /href="data:image\/png;base64,/);
+    assert.match(source, /<path\b/);
     assert.doesNotMatch(source, /<text/);
   }
 });

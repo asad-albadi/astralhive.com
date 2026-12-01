@@ -1,6 +1,6 @@
 import { ButtonLink } from './ButtonLink'
 import { StudioPreview } from './StudioPreview'
-import { projects } from '../data'
+import { saasProjects, fossProjects } from '../data'
 
 export function Hero() {
   return (
@@ -39,19 +39,19 @@ export function Hero() {
           <p>Built to fit your world.</p>
           <dl className="hero__facts">
             <div>
-              <dt>04</dt>
+              <dt>{String(saasProjects.length).padStart(2, '0')}</dt>
               <dd>
-                Platforms
+                SaaS platforms
                 <br />
-                <span>Web · Android · Windows · Linux</span>
+                <span>Built for business</span>
               </dd>
             </div>
             <div>
-              <dt>{String(projects.length).padStart(2, '0')}</dt>
+              <dt>{String(fossProjects.length).padStart(2, '0')}</dt>
               <dd>
-                Products
+                FOSS projects
                 <br />
-                <span>From everyday tools to SaaS</span>
+                <span>Free and open source</span>
               </dd>
             </div>
             <div>

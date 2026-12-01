@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { projects } from '../data'
+import { saasProjects } from '../data'
 import { ButtonLink } from './ButtonLink'
 import { Logo } from './Logo'
 
@@ -8,7 +8,7 @@ export function StudioPreview() {
     <aside
       className="studio-preview"
       data-parallax
-      aria-label="Featured studio products"
+      aria-label="Featured SaaS platforms"
     >
       <div className="studio-preview__heading">
         <Logo variant="mark" />
@@ -18,7 +18,7 @@ export function StudioPreview() {
         </div>
       </div>
       <div className="studio-preview__products">
-        {projects.slice(0, 3).map((project) => (
+        {saasProjects.map((project) => (
           <a
             className="studio-preview__product"
             key={project.name}
@@ -41,7 +41,7 @@ export function StudioPreview() {
         ))}
       </div>
       <ButtonLink href="#work" variant="text">
-        Explore all {projects.length} products
+        Explore our platforms and FOSS
       </ButtonLink>
     </aside>
   )

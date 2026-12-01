@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16">
+  <title>Astral Hive Icons</title>
+  <g id="Background">
+    <rect id="Navy_square" data-name="Navy square" x="0" y="0" width="16" height="16" fill="#0b1a3b"/>
+  </g>
+  <g id="Monogram">
+    <path id="Monogram-2" data-name="Monogram" d="M8.0766668 2.25 L9.7037037 3.1998148 L9.7037037 7.5314815 L11.4074074 7.5314815 L11.4074074 4.2305556 L13.2388889 5.3124075 L13.2388889 10.9814815 L8.2555556 13.75 L8.2555556 4.0601852 L8.1064815 3.9515741 L4.0814815 6.2660556 L4.0814815 10.2625183 L2.7611111 11.0351479 L2.7611111 5.3413704 Z M9.7037037 8.8944444 L11.4074074 8.8944444 L11.4074074 10.512963 L9.7037037 11.4874817 Z M7.2759259 5.5296296 L7.2759259 12.1148704 L5.9555556 12.8679071 L5.9555556 8.8944444 L4.762963 8.8944444 L4.762963 7.5740741 L5.9555556 7.5740741 L5.9555556 6.2886296 Z" fill="#8b5cf6" fill-rule="evenodd"/>
+  </g>
+</svg>

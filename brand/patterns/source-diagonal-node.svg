@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <title>source-diagonal-node</title>
+  <g id="source-monogram-navy">
+  </g>
+  <g id="banner-strip">
+  </g>
+  <g id="diagonal-node">
+  </g>
+  <g id="geometric-background-master">
+  </g>
+  <g id="geometric-block">
+  </g>
+  <g id="hex-outline">
+  </g>
+  <g id="mini-monogram">
+  </g>
+  <g id="monogram-dark">
+  </g>
+  <g id="monogram-reverse">
+  </g>
+  <g id="source-diagonal-node">
+    <rect x="0" y="0" width="1536" height="1024" fill="#0a193d"/>
+    <line x1="0" y1="261.12" x2="269.65333" y2="0" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="81.92" cy="184.32" r="15.36" fill="#0a193d" stroke="#5364f9" stroke-width="3.92533" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="230.4" y1="175.78667" x2="406.18667" y2="0" fill="none" stroke="#8251fa" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="230.4" cy="175.78667" r="11.09333" fill="#8251fa"/>
+    <line x1="0" y1="566.61333" x2="353.28" y2="220.16" fill="none" stroke="#8251fa" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="168.96" cy="397.65333" r="15.36" fill="#0a193d" stroke="#8251fa" stroke-width="3.92533" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="353.28" cy="220.16" r="7.68" fill="#8251fa"/>
+    <line x1="0" y1="745.81333" x2="384" y2="368.64" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="138.24" cy="609.28" r="9.38667" fill="#5364f9"/>
+    <line x1="0" y1="904.53333" x2="921.6" y2="0" fill="none" stroke="#8251fa" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="153.6" cy="756.05333" r="17.06667" fill="#0a193d" stroke="#8251fa" stroke-width="3.92533" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="442.02667" cy="472.74667" r="16.21333" fill="#8251fa"/>
+    <circle cx="698.02667" cy="225.28" r="10.24" fill="#8251fa"/>
+    <line x1="129.70667" y1="1024" x2="452.26667" y2="709.97333" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="452.26667" cy="709.97333" r="9.728" fill="#0a193d" stroke="#5364f9" stroke-width="2.98667" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="587.09333" y1="551.25333" x2="878.93333" y2="266.24" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="587.09333" cy="551.25333" r="7.68" fill="#5364f9"/>
+    <circle cx="878.93333" cy="266.24" r="16.72533" fill="#0a193d" stroke="#5364f9" stroke-width="3.92533" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="445.44" y1="902.82667" x2="795.30667" y2="561.49333" fill="none" stroke="#8251fa" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="445.44" cy="902.82667" r="11.09333" fill="#8251fa"/>
+    <line x1="479.57333" y1="1024" x2="907.94667" y2="605.86667" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="846.50667" cy="663.89333" r="10.752" fill="#5364f9"/>
+    <circle cx="907.94667" cy="605.86667" r="8.36267" fill="#5364f9"/>
+    <polyline points="899.41333,464.21333 1042.77333,325.97333 1174.18667,325.97333 1506.98667,0" fill="none" stroke="#8251fa" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="899.41333" cy="464.21333" r="8.02133" fill="#8251fa"/>
+    <circle cx="1042.77333" cy="325.97333" r="10.24" fill="#8251fa"/>
+    <line x1="1141.76" y1="165.54667" x2="1310.72" y2="0" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1141.76" cy="165.54667" r="9.38667" fill="#0a193d" stroke="#5364f9" stroke-width="2.98667" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1063.25333" y1="564.90667" x2="1179.30667" y2="453.97333" fill="none" stroke="#8251fa" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1063.25333" cy="564.90667" r="7.85067" fill="#8251fa"/>
+    <circle cx="1179.30667" cy="453.97333" r="9.38667" fill="#0a193d" stroke="#8251fa" stroke-width="2.98667" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="677.54667" y1="1024" x2="1536" y2="186.02667" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="925.01333" cy="783.36" r="17.92" fill="#0a193d" stroke="#5364f9" stroke-width="3.92533" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1404.58667" cy="314.02667" r="17.92" fill="#0a193d" stroke="#5364f9" stroke-width="3.92533" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="943.78667" y1="954.02667" x2="1206.61333" y2="698.02667" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="943.78667" cy="954.02667" r="8.53333" fill="#5364f9"/>
+    <circle cx="1196.37333" cy="709.97333" r="5.12" fill="#5364f9"/>
+    <line x1="1066.66667" y1="942.08" x2="1536" y2="481.28" fill="none" stroke="#8251fa" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1418.24" cy="592.21333" r="16.384" fill="#8251fa"/>
+    <line x1="1245.86667" y1="1024" x2="1536" y2="737.28" fill="none" stroke="#5364f9" stroke-width="2.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1382.4" cy="889.17333" r="8.87467" fill="#5364f9"/>
+  </g>
+  <g id="source-hex-outline">
+  </g>
+  <g id="source-monogram-gradient">
+  </g>
+  <g id="source-monogram-white">
+  </g>
+</svg>

@@ -32,7 +32,7 @@ The supplied wordmark contains its own monogram. Render it intact; do not append
 
 ## Content and assets
 
-Edit `src/data.ts` for services, products, studio principles, section links, and external destinations. All seven products retain their own identity assets. The contact action opens existing Linktree contact options; there is no form backend.
+Edit `src/data.ts` for services, products, studio principles, section links, and external destinations. The work showcase separates three SaaS platforms from five FOSS contributions. Each entry has a `category`; PixelCraft also has an `androidHref` for its Google Play action. The hero counts and featured SaaS links follow these groups. The contact action opens existing Linktree contact options; there is no form backend.
 
 `scripts/sync-brand.mjs` copies favicon/social assets from `/brand` and generates compact WebP patterns with Sharp, preserving artwork proportions. Generated patterns live in ignored `public/brand/` and are rebuilt by dev/build. Original brand resources are untouched. Run `bun run brand:sync` independently to refresh public assets.
 
@@ -47,7 +47,7 @@ bun run test:e2e                 # browser regression and axe accessibility chec
 bun run build                   # type checking and production output
 ```
 
-Browser checks cover skip navigation, mobile menu Escape/navigation/resize behavior, preserved project URLs and status, loaded assets, reduced motion, console errors, horizontal overflow, and WCAG A/AA automated checks at 320, 390, 768, 1024, 1440, and 1920px, plus 200% text enlargement and parallax/reduced-motion behavior. To run the same checks against production output, use `npm run build` followed by `TEST_PREVIEW=1 npm run test:e2e`. Automated accessibility checks supplement visual and keyboard review.
+Browser checks cover skip navigation, mobile menu Escape/navigation/resize behavior, SaaS/FOSS grouping, project URLs, PixelCraft’s Android action and status, loaded assets, reduced motion, console errors, horizontal overflow, and WCAG A/AA automated checks at 320, 390, 768, 1024, 1440, and 1920px, plus 200% text enlargement and parallax/reduced-motion behavior. To run the same checks against production output, use `npm run build` followed by `TEST_PREVIEW=1 npm run test:e2e`. Automated accessibility checks supplement visual and keyboard review.
 
 ## Deployment
 
@@ -56,3 +56,14 @@ Browser checks cover skip navigation, mobile menu Escape/navigation/resize behav
 ```
 
 The script builds and publishes `dist/` through a git worktree to the `prod` branch, preserving `CNAME`. Running the development or verification commands does not deploy the site.
+
+## FOSS project artwork
+
+Project icons are sourced from their own repositories and kept locally for reliable loading:
+
+- LibraPix: `assets/logo/index/icon-256.png` on `master` (updated Index identity).
+- PixelCraft: `assets/pixelcraft-logo.png` on `main`.
+- TermCraft: `assets/termcraft-logo.png` on `main`.
+- MovieMaker.rs: `assets/branding/app-icon.png` on `main`.
+
+Sources: https://github.com/asad-albadi/LibraPix, https://github.com/asad-albadi/PixelCraft, https://github.com/asad-albadi/TermCraft, and https://github.com/asad-albadi/MovieMaker.rs. Imported December 1, 2026; local PNGs are bounded to 256px without enlargement. Update descriptions and artwork against each project's README when refreshing these entries.

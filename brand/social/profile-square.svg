@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="248.444444" y1="220" x2="663.259259" y2="860" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6e60fc"/>
+      <stop offset="0.55" stop-color="#755ef8"/>
+      <stop offset="1" stop-color="#9157ee"/>
+    </linearGradient>
+  </defs>
+  <title>Square profile logo</title>
+  <g id="Square_profile_-_background" data-name="Square profile - background">
+    <rect id="Navy_square" data-name="Navy square" x="0" y="0" width="1080" height="1080" fill="#0b1a3b"/>
+  </g>
+  <g id="Square_profile_-_approved_monogram" data-name="Square profile - approved monogram">
+    <path id="Astral_Hive_monogram" data-name="Astral Hive monogram" d="M544.266674 220 L634.814815 272.859257 L634.814815 513.925926 L729.62963 513.925926 L729.62963 330.222222 L831.555556 390.429633 L831.555556 705.925926 L554.222222 860 L554.222222 320.740741 L545.925926 314.696298 L321.925926 443.502224 L321.925926 665.914062 L248.444444 708.91258 L248.444444 392.041486 Z M634.814815 589.777778 L729.62963 589.777778 L729.62963 679.851852 L634.814815 734.085938 Z M499.703704 402.518519 L499.703704 769.001483 L426.222222 810.909614 L426.222222 589.777778 L359.851852 589.777778 L359.851852 516.296296 L426.222222 516.296296 L426.222222 444.758518 Z" fill="url(#linear-gradient-1)" fill-rule="evenodd"/>
+  </g>
+  <g id="profile-circle_-_background" data-name="profile-circle - background">
+  </g>
+  <g id="profile-circle_-_approved_monogram" data-name="profile-circle - approved monogram">
+  </g>
+  <g id="linkedin-banner_-_background" data-name="linkedin-banner - background">
+  </g>
+  <g id="linkedin-banner_-_approved_monogram" data-name="linkedin-banner - approved monogram">
+  </g>
+</svg>

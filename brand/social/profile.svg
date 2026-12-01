@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="337.277778" y1="317.5" x2="625.703704" y2="762.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6e60fc"/>
+      <stop offset="0.55" stop-color="#755ef8"/>
+      <stop offset="1" stop-color="#9157ee"/>
+    </linearGradient>
+  </defs>
+  <title>profile</title>
+  <g id="Profile_background" data-name="Profile background">
+    <rect x="0" y="0" width="1080" height="1080" fill="#0b1a3b"/>
+  </g>
+  <g id="Approved_monogram" data-name="Approved monogram">
+    <path id="Profile_monogram" data-name="Profile monogram" d="M542.966672 317.5 L605.925926 354.253702 L605.925926 521.87037 L671.851852 521.87037 L671.851852 394.138889 L742.722222 436.001854 L742.722222 655.37037 L549.888889 762.5 L549.888889 387.546296 L544.12037 383.34352 L388.37037 472.90389 L388.37037 627.549622 L337.277778 657.447028 L337.277778 437.122596 Z M605.925926 574.611111 L671.851852 574.611111 L671.851852 637.240741 L605.925926 674.950378 Z M511.981481 444.407407 L511.981481 699.227594 L460.888889 728.366841 L460.888889 574.611111 L414.740741 574.611111 L414.740741 523.518519 L460.888889 523.518519 L460.888889 473.777407 Z" fill="url(#linear-gradient-1)" fill-rule="evenodd"/>
+  </g>
+  <g id="open-graph-dark_background" data-name="open-graph-dark background">
+  </g>
+  <g id="open-graph-dark_monogram" data-name="open-graph-dark monogram">
+  </g>
+  <g id="open-graph-light_background" data-name="open-graph-light background">
+  </g>
+  <g id="open-graph-light_monogram" data-name="open-graph-light monogram">
+  </g>
+  <g id="open-graph-primary_background" data-name="open-graph-primary background">
+  </g>
+  <g id="open-graph-primary_monogram" data-name="open-graph-primary monogram">
+  </g>
+  <g id="open-graph_background" data-name="open-graph background">
+  </g>
+  <g id="open-graph_monogram" data-name="open-graph monogram">
+  </g>
+</svg>

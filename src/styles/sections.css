@@ -245,14 +245,35 @@
 }
 
 /* Work: product identities stay intact; their surrounding UI is Astral Hive. */
+.projects__heading {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: end;
+  gap: var(--space-16);
+  margin-bottom: var(--space-10);
+}
+.projects__heading h2 {
+  max-width: 34rem;
+  overflow-wrap: anywhere;
+}
+.projects__heading p {
+  max-width: 34rem;
+  color: var(--color-muted);
+}
+.projects__section--foss {
+  border-top: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-paper) 94%, var(--color-lilac));
+}
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
+}
+.projects__grid--saas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .project-card {
   background: var(--color-paper);
-  grid-column: span 2;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-medium);
   display: flex;
@@ -262,16 +283,12 @@
     border-color var(--duration-normal),
     box-shadow var(--duration-normal);
 }
-.project-card--featured,
-.project-card:nth-child(n + 6) {
-  grid-column: span 3;
-}
 .project-card:hover {
   border-color: var(--color-accent);
   box-shadow: var(--shadow-card);
 }
-.project-card:focus-visible {
-  outline-offset: 5px;
+.project-card:focus-within {
+  border-color: var(--color-accent);
 }
 .project-card__visual {
   display: flex;
@@ -306,7 +323,7 @@
   height: 72px;
 }
 .project-card--featured .project-card__visual h3 {
-  font-size: 1.75rem;
+  font-size: 1.375rem;
 }
 .project-card__body {
   display: flex;
@@ -335,14 +352,24 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+.project-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-3);
+}
 .project-card__cta {
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: var(--space-2);
   font-weight: var(--weight-semibold);
   font-size: 0.75rem;
-  border-top: 1px solid var(--color-line);
-  padding-top: var(--space-5);
+}
+.project-card__cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Studio and contact. */
@@ -520,14 +547,6 @@
   .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .project-card,
-  .project-card--featured,
-  .project-card:nth-child(n + 6) {
-    grid-column: auto;
-  }
-  .project-card:last-child {
-    grid-column: 1 / -1;
-  }
   .project-card--featured .project-card__body,
   .project-card--featured .project-card__visual {
     padding: var(--space-6);
@@ -671,11 +690,6 @@
   }
 }
 
-/* Light product artwork needs an explicit dark logo surface. */
-.project-card__visual .project-card__logo--dark {
-  background: var(--color-ink);
-  padding: var(--space-2);
-}
 @media (prefers-reduced-motion: reduce) {
   .studio-preview::before,
   .contact__panel::before {
@@ -690,4 +704,22 @@
 }
 .studio-preview__logo {
   flex-shrink: 0;
+}
+
+@media (max-width: 59.999rem) {
+  .projects__heading {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .projects__grid--saas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .projects__grid--saas .project-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 39.999rem) {
+  .projects__grid--saas {
+    grid-template-columns: 1fr;
+  }
 }
