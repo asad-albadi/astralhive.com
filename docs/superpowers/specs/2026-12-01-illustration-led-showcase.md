@@ -1,0 +1,7 @@
+# Approved illustration-led website
+
+The user approved the refined illustration-led preview and authorized implementation on December 1, 2026. Apply its continuous purple sky and transparent Omani fort landscape, Montserrat, restrained navigation, white SaaS section and pale FOSS section. Keep the actual company positioning, external destinations, custom domain, and no-backend Linktree contact path. Retain services and studio information while removing the previous page-wide patterns, numbered decoration and duplicate hero product panel.
+
+The FOSS section shows PixelCraft first, followed by LibraPix, TermCraft, MovieMaker.rs and streamdock-n3. Every selector has its program icon (the existing Lucide fallback for streamdock-n3, which has no published logo), name, and short purpose. A single image frame rotates through real repository screenshots. The active row is highlighted; selecting a row updates the image, accessible caption, description and GitHub/Android actions together. Include previous/next and pause/resume controls. Auto-advance every 7 seconds only while visible; stop on keyboard focus or selection, pause on pointer hover and hidden document, and disable automatic rotation for reduced motion. Manual controls work in all modes. All screenshots must fit without cropping. Source artwork and image provenance are documented.
+
+Keep the existing development server on port 5173 and implement in the current checkout on a feature branch so changes remain visible to the user. Do not deploy or push this new design without a further request.

@@ -2,9 +2,6 @@ import {
   Code2,
   Cog,
   Network,
-  ShieldCheck,
-  Gauge,
-  LifeBuoy,
   LayoutGrid,
   type LucideIcon,
 } from 'lucide-react'
@@ -19,51 +16,24 @@ export type Service = {
 export const services: Service[] = [
   {
     icon: Code2,
-    title: 'Apps that go with you',
+    title: 'Web, desktop, and Android apps',
     detail: 'Web · Android · Windows · Linux',
     description:
-      'High-performance applications for Windows, Linux, Android, and the web — one codebase, native feel.',
+      'Applications built around the way you work, for the web, Android, Windows, and Linux.',
   },
   {
     icon: Cog,
-    title: 'Make room for better work',
+    title: 'Automation and integrations',
     detail: 'Workflows · Automation · Integrations',
     description:
       'Custom automation that removes repetitive work and connects the tools your business already runs on.',
   },
   {
     icon: Network,
-    title: 'Connect the whole picture',
+    title: 'Platforms and connected systems',
     detail: 'Custom platforms · APIs · Systems',
     description:
       'End-to-end builds: point-of-sale, management platforms, APIs, and integrated back-office systems.',
-  },
-]
-
-export type Highlight = {
-  icon: LucideIcon
-  title: string
-  description: string
-}
-
-export const highlights: Highlight[] = [
-  {
-    icon: ShieldCheck,
-    title: 'Security first',
-    description:
-      'Sensible defaults and hardened practices baked into every project.',
-  },
-  {
-    icon: Gauge,
-    title: 'Built for speed',
-    description:
-      'Optimized for fast load, low resource use, and a snappy experience.',
-  },
-  {
-    icon: LifeBuoy,
-    title: 'Direct support',
-    description:
-      'Talk straight to the person who built it — no ticket queues, no runaround.',
   },
 ]
 
@@ -75,19 +45,32 @@ import pixelcraftLogo from './assets/pixelcraft-logo.png'
 import termcraftLogo from './assets/termcraft-logo.png'
 import moviemakerLogo from './assets/moviemaker-logo.png'
 
-export type Project = {
+import pixelcraftScreenshot from './assets/screenshots/pixelcraft.webp'
+import librapixScreenshot from './assets/screenshots/librapix.webp'
+import termcraftScreenshot from './assets/screenshots/termcraft.webp'
+import moviemakerScreenshot from './assets/screenshots/moviemaker.webp'
+import streamdockScreenshot from './assets/screenshots/streamdock.webp'
+
+type ProjectBase = {
   name: string
   tagline: string
   description: string
   href: string
   cta: string
   tags: string[]
-  category: 'saas' | 'foss'
   androidHref?: string
   badge?: string
   image?: string
   icon?: LucideIcon // fallback mark when a project has no logo image
 }
+
+export type FossProject = ProjectBase & {
+  category: 'foss'
+  purpose: string
+  screenshot: { src: string; alt: string }
+}
+
+export type Project = (ProjectBase & { category: 'saas' }) | FossProject
 
 export const projects: Project[] = [
   {
@@ -124,19 +107,10 @@ export const projects: Project[] = [
     image: doorakLogo,
   },
   {
-    name: 'LibraPix',
-    category: 'foss',
-    tagline: 'Your screenshots and recordings. One local library.',
-    description:
-      'Browse screenshots and recordings in a gallery or timeline, organize them with tags, and create vertical shorts. Your original files stay untouched.',
-    href: 'https://github.com/asad-albadi/LibraPix',
-    cta: 'View on GitHub',
-    tags: ['Windows', 'Linux', 'Rust'],
-    image: librapixLogo,
-  },
-  {
     name: 'PixelCraft',
     category: 'foss',
+    purpose: 'Pixel art · Desktop & Android',
+    screenshot: { src: pixelcraftScreenshot, alt: 'PixelCraft pixel art editor on desktop, Android tablet, and phone' },
     tagline: 'Pixel art and animation, on desktop and Android',
     description:
       'Draw pixel art, animate sprites frame by frame, and build with tiles. Editable layers and palettes travel with you, from the desktop editor to the Android app.',
@@ -147,8 +121,23 @@ export const projects: Project[] = [
     image: pixelcraftLogo,
   },
   {
+    name: 'LibraPix',
+    category: 'foss',
+    purpose: 'Local media library',
+    screenshot: { src: librapixScreenshot, alt: 'LibraPix screenshot and recording library in gallery view' },
+    tagline: 'Your screenshots and recordings. One local library.',
+    description:
+      'Browse screenshots and recordings in a gallery or timeline, organize them with tags, and create vertical shorts. Your original files stay untouched.',
+    href: 'https://github.com/asad-albadi/LibraPix',
+    cta: 'View on GitHub',
+    tags: ['Windows', 'Linux', 'Rust'],
+    image: librapixLogo,
+  },
+  {
     name: 'TermCraft',
     category: 'foss',
+    purpose: 'Terminals & remote work',
+    screenshot: { src: termcraftScreenshot, alt: 'TermCraft saved connections and remote-session workspace' },
     tagline: 'One workspace for local and remote work',
     description:
       'Bring local terminals, SSH sessions, remote desktops, and file transfers together. Organize connections and keep everyday tools close in a native desktop workspace.',
@@ -161,6 +150,8 @@ export const projects: Project[] = [
   {
     name: 'MovieMaker.rs',
     category: 'foss',
+    purpose: 'The Movie Maker experience, kept alive',
+    screenshot: { src: moviemakerScreenshot, alt: 'MovieMaker.rs video editor with preview, storyboard clips, and soundtrack' },
     tagline: 'Keeping the Windows XP Movie Maker spirit alive',
     description:
       'A modern Rust project carrying forward the familiar Windows XP Movie Maker experience. Arrange clips on a storyboard, add music and titles, open supported legacy projects, and export your movie.',
@@ -172,9 +163,11 @@ export const projects: Project[] = [
   {
     name: 'streamdock-n3',
     category: 'foss',
+    purpose: 'Stream Dock N3 for Linux',
+    screenshot: { src: streamdockScreenshot, alt: 'streamdock-n3 GTK configuration interface for LCD keys, buttons, and knobs' },
     tagline: 'Stream Dock N3 on Linux',
     description:
-      'A Linux controller and diagnostics tool for the FHOOU / Mirabox Stream Dock N3 macro pad. Open source, built in Python.',
+      'A Linux daemon and GTK interface for the Stream Dock N3. Configure its LCD keys, buttons, and knobs for commands, media, volume, and workspaces.',
     href: 'https://github.com/asad-albadi/streamdock-n3',
     cta: 'View on GitHub',
     tags: ['Linux', 'Python', 'Open source'],
@@ -191,26 +184,9 @@ export const social = {
 }
 
 export const navigation = [
+  { href: '#platforms', label: 'Platforms' },
+  { href: '#open-source', label: 'Open source' },
   { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
-]
-
-export const principles = [
-  {
-    title: 'A direct line to the builder',
-    description:
-      'No layers between your idea and the person bringing it to life. Clear communication, honest answers, shared context.',
-  },
-  {
-    title: 'Progress you can see',
-    description:
-      'Small iterations and frequent demos keep the work grounded in what matters. We learn, refine, and move forward together.',
-  },
-  {
-    title: 'Ownership beyond launch',
-    description:
-      'Design, development, deployment, and ongoing care. One point of responsibility for the whole journey.',
-  },
 ]

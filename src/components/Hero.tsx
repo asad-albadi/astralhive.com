@@ -1,70 +1,24 @@
 import { ButtonLink } from './ButtonLink'
-import { StudioPreview } from './StudioPreview'
-import { saasProjects, fossProjects } from '../data'
+import landscape from '../assets/oman-landscape.webp'
 
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container">
-        <div className="hero__layout">
-          <div className="hero__content">
-            <p className="eyebrow">
-              <span className="status-dot" /> Independent software studio
-            </p>
-            <h1 id="hero-title">
-              Software built
-              <br />
-              for the way
-              <br />
-              <span>you work.</span>
-            </h1>
-            <p className="hero__lead">
-              Thoughtful apps. Connected systems. Less busywork.
-              <br className="desktop-break" /> We turn complex challenges into
-              software that makes everyday work feel simple.
-            </p>
-            <div className="actions">
-              <ButtonLink href="#contact">Start a conversation</ButtonLink>
-              <ButtonLink href="#work" variant="text">
-                Explore our work
-              </ButtonLink>
-            </div>
-            <p className="hero__note">
-              One dedicated builder. From first idea to what’s next.
-            </p>
+        <div className="hero__content">
+          <p className="hero__origin">Independent software studio · Oman</p>
+          <h1 id="hero-title">Software for work.<br />And life.</h1>
+          <p className="hero__lead">
+            We build SaaS platforms, useful apps, and free, open-source tools
+            for businesses, individuals, families, and friends.
+          </p>
+          <div className="actions">
+            <ButtonLink href="#platforms" variant="light">Explore our software</ButtonLink>
+            <ButtonLink href="#contact" variant="text">Talk to Asad</ButtonLink>
           </div>
-          <StudioPreview />
-        </div>
-        <div className="hero__foot">
-          <p>Built to fit your world.</p>
-          <dl className="hero__facts">
-            <div>
-              <dt>{String(saasProjects.length).padStart(2, '0')}</dt>
-              <dd>
-                SaaS platforms
-                <br />
-                <span>Built for business</span>
-              </dd>
-            </div>
-            <div>
-              <dt>{String(fossProjects.length).padStart(2, '0')}</dt>
-              <dd>
-                FOSS projects
-                <br />
-                <span>Free and open source</span>
-              </dd>
-            </div>
-            <div>
-              <dt>1:1</dt>
-              <dd>
-                Collaboration
-                <br />
-                <span>Direct access to the builder</span>
-              </dd>
-            </div>
-          </dl>
         </div>
       </div>
+      <img className="hero__landscape" src={landscape} width="2172" height="724" alt="" fetchPriority="high" />
     </section>
   )
 }

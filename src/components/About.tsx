@@ -1,44 +1,21 @@
 import { ButtonLink } from './ButtonLink'
-import { social, principles } from '../data'
+import { Contact } from './Contact'
+import { social } from '../data'
 
 export function About() {
   return (
-    <section className="section about" id="about">
+    <section className="section about" id="about" aria-labelledby="about-heading">
       <div className="container about__layout">
         <div className="about__intro">
-          <p className="eyebrow">
-            <span>03</span> The studio
-          </p>
-          <h2>
-            Small by choice.
-            <br />
-            Committed by nature.
-          </h2>
+          <h2 id="about-heading">A direct line<br />to the person building it.</h2>
           <p>
-            Astral Hive is an independent software studio led by Asad Al Badi.
-            You work directly with the person designing, building, and
-            maintaining your software.
+            Astral Hive is an independent software studio in Oman, led by
+            Asad Al Badi. You work directly with the person designing,
+            building, and maintaining your software.
           </p>
-          <p>
-            It’s a focused way of working: fewer handoffs, clearer decisions,
-            and personal attention from the first conversation to the updates
-            that follow.
-          </p>
-          <ButtonLink variant="text" href={social.portfolio} external>
-            Meet the developer
-          </ButtonLink>
+          <ButtonLink variant="text" href={social.portfolio} external>Meet Asad</ButtonLink>
         </div>
-        <ol className="about__principles">
-          {principles.map((principle, index) => (
-            <li key={principle.title}>
-              <span className="about__number">0{index + 1}</span>
-              <div>
-                <h3>{principle.title}</h3>
-                <p>{principle.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <Contact />
       </div>
     </section>
   )

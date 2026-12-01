@@ -3,31 +3,11 @@ import { social } from '../data'
 
 export function Contact() {
   return (
-    <section className="contact" id="contact">
-      <div className="container">
-        <div className="contact__panel" data-parallax>
-          <div className="contact__content">
-            <p className="eyebrow">
-              <span>04</span> Build with us
-            </p>
-            <h2>
-              Good software starts
-              <br />
-              with a conversation.
-            </h2>
-            <p>
-              A new product, a process worth simplifying, or a system that needs
-              to work better. Tell us what you have in mind.
-            </p>
-            <ButtonLink variant="light" href={social.linktree} external>
-              Let’s talk about it
-            </ButtonLink>
-            <span className="contact__note">
-              Choose your preferred way to connect on Linktree.
-            </span>
-          </div>
-        </div>
-      </div>
+    <section className="contact" id="contact" aria-labelledby="contact-heading">
+      <h3 id="contact-heading">Have a project in mind?</h3>
+      <p>A new app, a connected system, or a process that could work better. Tell us what you have in mind.</p>
+      <ButtonLink href={social.linktree} external>Let’s talk about it</ButtonLink>
+      <p className="contact__note">Choose your preferred way to connect on Linktree.</p>
     </section>
   )
 }

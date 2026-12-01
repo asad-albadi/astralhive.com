@@ -1,16 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../data'
 
-export function ProjectCard({
-  project,
-  featured = false,
-}: {
-  project: Project
-  featured?: boolean
-}) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
     <article
-      className={`project-card ${featured ? 'project-card--featured' : ''}`}
+      className="project-card"
     >
       <div className="project-card__visual">
         {project.image ? (
@@ -27,16 +21,7 @@ export function ProjectCard({
         <h3>{project.name}</h3>
       </div>
       <div className="project-card__body">
-        <p className="project-card__tagline">{project.tagline}</p>
         <p className="project-card__description">{project.description}</p>
-        <div className="project-card__metadata">
-          {project.badge && <span className="badge">{project.badge}</span>}
-          <div className="tags">
-            {project.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-        </div>
         <div className="project-card__actions">
           <a
             className="project-card__cta"

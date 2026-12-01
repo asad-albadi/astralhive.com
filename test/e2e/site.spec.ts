@@ -25,9 +25,9 @@ test('mobile menu supports Escape, navigation and viewport changes', async ({
   await toggle.click()
   await page
     .getByRole('navigation', { name: 'Mobile' })
-    .getByRole('link', { name: 'Work', exact: true })
+    .getByRole('link', { name: 'Platforms', exact: true })
     .click()
-  await expect(page).toHaveURL(/#work$/)
+  await expect(page).toHaveURL(/#platforms$/)
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await toggle.click()
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -35,43 +35,97 @@ test('mobile menu supports Escape, navigation and viewport changes', async ({
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('separates business platforms from FOSS with working project destinations', async ({ page }) => {
+test('preserves SaaS destinations and all FOSS programs with PixelCraft first', async ({ page }) => {
   await page.goto('/')
   const saas = page.getByRole('region', { name: 'Astral Hive SaaS platforms' })
   const foss = page.getByRole('region', { name: 'Astral Hive FOSS contributions' })
-  await expect(saas).toBeVisible()
-  await expect(foss).toBeVisible()
   await expect(saas.getByRole('article')).toHaveCount(3)
-  await expect(foss.getByRole('article')).toHaveCount(5)
-  const destinations = [
-    [saas, 'QueueWing', 'https://queuewing.com/'],
-    [saas, 'LifeBinder', 'https://stag.lifebinder.me/'],
-    [saas, 'Doorak', 'https://doorak.astralhive.om/'],
-    [foss, 'LibraPix', 'https://github.com/asad-albadi/LibraPix'],
-    [foss, 'PixelCraft', 'https://github.com/asad-albadi/PixelCraft'],
-    [foss, 'TermCraft', 'https://github.com/asad-albadi/TermCraft'],
-    [foss, 'MovieMaker.rs', 'https://github.com/asad-albadi/MovieMaker.rs'],
-    [foss, 'streamdock-n3', 'https://github.com/asad-albadi/streamdock-n3'],
-  ] as const
-  for (const [region, name, href] of destinations) {
-    const card = region.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
-    await expect(card.locator('a').first()).toHaveAttribute('href', href)
+  for (const [name, href] of [['QueueWing', 'https://queuewing.com/'], ['LifeBinder', 'https://stag.lifebinder.me/'], ['Doorak', 'https://doorak.astralhive.om/']]) {
+    await expect(saas.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) }).locator('a').first()).toHaveAttribute('href', href)
   }
+  const selectors = foss.getByRole('button', { name: /^Show / })
+  await expect(selectors).toHaveCount(5)
+  await expect(selectors.first()).toHaveAccessibleName('Show PixelCraft')
+  const screenshot = foss.locator('figure img')
+  const images = new Set<string>()
+  for (const name of ['PixelCraft', 'LibraPix', 'TermCraft', 'MovieMaker.rs', 'streamdock-n3']) {
+    const selector = foss.getByRole('button', { name: `Show ${name}`, exact: true })
+    await expect(selector.locator('img, svg')).toHaveCount(1)
+    await selector.click()
+    await expect(selector).toHaveAttribute('aria-pressed', 'true')
+    await expect(foss.locator('button[aria-pressed="true"]')).toHaveCount(1)
+    await expect(screenshot).toHaveAttribute('alt', new RegExp(name.replace('.', '\\.')))
+    await expect(foss.getByRole('link', { name: /View on GitHub/ })).toHaveAttribute('href', `https://github.com/asad-albadi/${name}`)
+    await expect(screenshot).toBeVisible()
+    await expect.poll(() => screenshot.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
+    images.add((await screenshot.getAttribute('src'))!)
+  }
+  expect(images.size).toBe(5)
+  await foss.getByRole('button', { name: 'Show PixelCraft', exact: true }).click()
+  await expect(foss.getByRole('link', { name: /Google Play/ })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=om.astralhive.pixelcraft')
+  await foss.getByRole('button', { name: 'Show MovieMaker.rs', exact: true }).click()
+  await expect(foss.locator('figcaption')).toContainText('Windows XP')
   for (const name of ['AstralCalc', 'BumpSync', 'GymLog']) {
-    await expect(page.locator('#work').getByRole('heading', { name, exact: true })).toHaveCount(0)
+    await expect(page.locator('#work').getByText(name, { exact: true })).toHaveCount(0)
   }
-  for (const id of ['top', 'services', 'work', 'about', 'contact']) {
+  for (const id of ['top', 'services', 'work', 'platforms', 'open-source', 'about', 'contact']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1)
   }
 })
 
-test('PixelCraft offers Android installation separately from its source code', async ({ page }) => {
+test('FOSS manual controls wrap and keep selection, caption and image synchronized', async ({ page }) => {
   await page.goto('/')
-  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'PixelCraft', exact: true }) })
-  await expect(card.getByRole('link', { name: /Google Play/ })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=om.astralhive.pixelcraft')
-  await expect(card).toContainText('Android')
-  const movieMaker = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'MovieMaker.rs', exact: true }) })
-  await expect(movieMaker).toContainText('Windows XP')
+  const foss = page.locator('#open-source')
+  await expect(foss.getByRole('button', { name: 'Show PixelCraft', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await foss.getByRole('button', { name: 'Previous project' }).click()
+  await expect(foss.getByRole('button', { name: 'Show streamdock-n3', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await foss.getByRole('button', { name: 'Next project' }).click()
+  await expect(foss.getByRole('button', { name: 'Show PixelCraft', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(foss.getByRole('button', { name: 'Resume slideshow' })).toBeVisible()
+})
+
+test('FOSS slideshow advances, pauses and resumes without moving keyboard focus', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/')
+  const foss = page.locator('#open-source')
+  await foss.scrollIntoViewIfNeeded()
+  await page.mouse.move(0, 0)
+  await page.clock.runFor(7500)
+  await expect(foss.getByRole('button', { name: 'Show LibraPix', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await foss.getByRole('button', { name: 'Pause slideshow' }).click()
+  await page.mouse.move(0, 0)
+  await page.clock.runFor(15000)
+  await expect(foss.getByRole('button', { name: 'Show LibraPix', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await foss.getByRole('button', { name: 'Resume slideshow' }).click()
+  await page.mouse.move(0, 0)
+  await page.clock.runFor(7500)
+  await expect(foss.getByRole('button', { name: 'Show TermCraft', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(foss.getByRole('button', { name: 'Pause slideshow' })).toBeFocused()
+})
+
+test('FOSS rotation stops for keyboard interaction and reduced-motion preference changes', async ({ page }) => {
+  await page.clock.install()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const foss = page.locator('#open-source')
+  await foss.scrollIntoViewIfNeeded()
+  await expect(foss.getByRole('button', { name: 'Resume slideshow' })).toBeVisible()
+  await page.clock.runFor(15000)
+  await expect(foss.getByRole('button', { name: 'Show PixelCraft', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await foss.getByRole('button', { name: 'Next project' }).click()
+  await expect(foss.getByRole('button', { name: 'Show LibraPix', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await foss.getByRole('button', { name: 'Resume slideshow' }).click()
+  await page.mouse.move(0, 0)
+  await foss.getByRole('button', { name: 'Show TermCraft', exact: true }).focus()
+  await page.clock.runFor(15000)
+  await expect(foss.getByRole('button', { name: 'Show LibraPix', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await foss.getByRole('button', { name: 'Resume slideshow' }).click()
+  await page.mouse.move(0, 0)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(foss.getByRole('button', { name: 'Resume slideshow' })).toBeVisible()
+  await page.clock.runFor(15000)
+  await expect(foss.getByRole('button', { name: 'Show LibraPix', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
@@ -108,75 +162,69 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   })
 }
 
-test('mobile layout reflows with text enlarged to 200 percent', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
-  await page.evaluate(() => {
-    document.documentElement.style.fontSize = '200%'
-  })
-  await page.evaluate(() => document.fonts.ready)
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true)
-})
-
-test('decorative parallax responds to scroll and respects reduced motion', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
-  const artwork = page.locator('.studio-preview')
-  await expect
-    .poll(() =>
-      artwork.evaluate((el) => el.style.getPropertyValue('--parallax-y')),
-    )
-    .not.toBe('')
-  const initial = await artwork.evaluate((el) =>
-    el.style.getPropertyValue('--parallax-y'),
-  )
-  await page.evaluate(() => window.scrollTo({ top: 350, behavior: 'instant' }))
-  await expect
-    .poll(() =>
-      artwork.evaluate((el) => el.style.getPropertyValue('--parallax-y')),
-    )
-    .not.toBe(initial)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect
-    .poll(() =>
-      artwork.evaluate((el) => el.style.getPropertyValue('--parallax-y')),
-    )
-    .toBe('0px')
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-  await expect
-    .poll(() =>
-      artwork.evaluate((el) => el.style.getPropertyValue('--parallax-y')),
-    )
-    .toBe('0px')
-})
-
-test('featured product content stays within cards with enlarged text', async ({
-  page,
-}) => {
+test('mobile layout reflows with text enlarged to 200 percent', async ({ page }) => {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 })
     await page.goto('/')
-    await page.evaluate(() => {
-      document.documentElement.style.fontSize = '200%'
-    })
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
     await page.evaluate(() => document.fonts.ready)
-    const overflow = await page
-      .locator(
-        '.studio-preview, .studio-preview__heading, .studio-preview__product',
-      )
-      .evaluateAll((elements) =>
-        elements
-          .filter((el) => el.scrollWidth > el.clientWidth + 1)
-          .map((el) => el.className),
-      )
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+})
+
+test('landscape fits the continuous hero and FOSS screenshots are never cropped', async ({ page }) => {
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    const landscape = page.locator('.hero__landscape')
+    await expect(landscape).toBeVisible()
+    const fits = await landscape.evaluate((image) => {
+      const rect = image.getBoundingClientRect()
+      const hero = image.closest('section')!.getBoundingClientRect()
+      return rect.left >= hero.left - 1 && rect.right <= hero.right + 1 && rect.bottom <= hero.bottom + 1
+    })
+    expect(fits).toBe(true)
+    await expect(page.locator('#open-source figure img')).toHaveCSS('object-fit', 'contain')
+  }
+})
+
+test('FOSS selectors and controls reflow with 200 percent text', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    await page.evaluate(() => document.documentElement.style.fontSize = '200%')
+    await page.evaluate(() => document.fonts.ready)
+    const foss = page.locator('#open-source')
+    await foss.scrollIntoViewIfNeeded()
+    await expect(foss.getByRole('button', { name: 'Show PixelCraft', exact: true })).toBeVisible()
+    await foss.getByRole('button', { name: 'Show MovieMaker.rs', exact: true }).click()
+    const overflow = await foss.locator('button, figure, figcaption').evaluateAll(elements => elements.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className))
     expect(overflow).toEqual([])
   }
+})
+
+test.describe('touch slideshow', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+
+  test('touch Play resumes and screenshot controls keep the result visible', async ({ page }) => {
+    await page.clock.install()
+    await page.goto('/')
+    const foss = page.locator('#open-source')
+    await foss.scrollIntoViewIfNeeded()
+    await foss.getByRole('button', { name: 'Next project' }).tap()
+    await foss.getByRole('button', { name: 'Resume slideshow' }).tap()
+    await page.clock.runFor(7500)
+    await expect(foss.getByRole('button', { name: 'Show TermCraft', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await foss.getByRole('button', { name: 'Next project' }).tap()
+    expect(await foss.locator('.foss-showcase__image').evaluate(el => {
+      const rect = el.getBoundingClientRect()
+      return rect.bottom > 0 && rect.top < innerHeight
+    })).toBe(true)
+    await foss.getByRole('button', { name: 'Show streamdock-n3', exact: true }).tap()
+    expect(await foss.locator('.foss-showcase__image').evaluate(el => {
+      const rect = el.getBoundingClientRect()
+      return rect.bottom > 0 && rect.top < innerHeight
+    })).toBe(true)
+  })
 })

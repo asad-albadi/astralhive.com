@@ -26,25 +26,6 @@ body {
   background: var(--color-paper);
   -webkit-font-smoothing: antialiased;
 }
-/* Use the supplied diagonal artwork as a luminance mask: the dark source
-   recedes into white while its brighter lines retain the exact geometry. */
-body {
-  isolation: isolate;
-}
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--color-highlight);
-  mask-image: url('/brand/diagonal-node.webp');
-  mask-mode: luminance;
-  mask-size: cover;
-  mask-position: center top;
-  mask-repeat: no-repeat;
-  opacity: var(--pattern-opacity);
-}
 button,
 input,
 textarea,
@@ -141,28 +122,6 @@ main:focus {
 .skip-link:focus {
   transform: none;
 }
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: var(--text-xs);
-  line-height: 1.5;
-  font-weight: var(--weight-semibold);
-  margin-bottom: var(--space-6);
-}
-.eyebrow > span:not(.status-dot) {
-  color: var(--color-muted);
-  padding-right: var(--space-3);
-  border-right: 1px solid var(--color-line);
-}
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-highlight);
-}
 .actions {
   display: flex;
   align-items: center;
@@ -177,7 +136,7 @@ main:focus {
   min-height: 48px;
   padding: var(--space-3) var(--space-5);
   border: 1px solid transparent;
-  border-radius: var(--radius-small);
+  border-radius: 5px;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   line-height: 1.5;
@@ -245,22 +204,6 @@ main:focus {
   border: 1px solid var(--color-line);
   border-radius: var(--space-1);
 }
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.tags span {
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  line-height: 1.4;
-  padding-right: var(--space-2);
-  border-right: 1px solid var(--color-line);
-}
-.tags span:last-child {
-  border-right: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

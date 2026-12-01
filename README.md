@@ -1,53 +1,68 @@
 # Astral Hive — Website
 
-The Astral Hive studio website, built with React, TypeScript, Vite, plain CSS, and Lucide icons. Deployed to GitHub Pages at **astralhive.om**.
+The Astral Hive studio website, built with React 18, TypeScript, Vite, plain CSS, and Lucide icons. GitHub Pages serves the `prod` branch at **astralhive.om**.
 
 ## Development
 
 ```bash
-bun install
-bun run dev
-bun run build
-bun run preview
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-Node/npm also work (`npm ci`, `npm run dev`). Development and production builds automatically sync approved brand assets. The build type-checks the application before generating `dist/`.
+Bun also works. Dev and build run `brand:sync` automatically; the production build type-checks before generating `dist/`. The live development preview normally runs on port 5173.
 
-## Brand and design system
+## Design and structure
 
-The **images at the root of `/brand` are the source of truth**: `brand_assets.png`, `brand_patterns.png`, `logo_direction.png`, and `og_social_cards.png`. Use the ready-to-use resources inside the brand subdirectories. Markdown and token files are secondary references; check them against the boards before adopting changes.
+The December 1, 2026 illustration-led design uses Montserrat, white content surfaces, navy text, and a continuous purple sky behind a transparent Omani fort landscape. Original brand resources stay in `/brand`; the supplied December 1 exports supersede earlier board-derived exports where they differ. Use approved wordmarks intact, without an added monogram or substituted typography.
 
-The website follows this chain:
+- `src/styles/tokens.css`: semantic color, typography, spacing, timing, and container tokens, based on `brand/tokens/astral-hive.css`.
+- `src/index.css`: local Montserrat font, resets, shared controls, and accessibility primitives.
+- `src/styles/layout.css`: containers and responsive navigation.
+- `src/styles/sections.css`: landscape hero, SaaS summaries, FOSS slideshow, services, studio/contact, and footer.
+- `src/data.ts`: product records, services, and destinations. FOSS records require screenshot metadata. PixelCraft is first and includes its Android Google Play action.
+- `src/components/FossShowcase.tsx`: screenshot selection and playback behavior.
 
-1. `brand/tokens/astral-hive.css`: canonical palette, type family, and radii, checked against the boards.
-2. `src/styles/tokens.css`: semantic colors, typography, spacing, surfaces, timing, container and breakpoint documentation.
-3. Shared components: `Logo`, `ButtonLink`, `SectionHeading`, and `ProjectCard`; `StudioPreview` links to featured products from the hero.
-4. Section compositions: `Nav`, `Hero`, `Services`, `Projects`, `About`, `Contact`, and `Footer`.
+Responsive boundaries are 40rem, 60rem, and 75rem. `Nav.tsx` uses the same 60rem desktop boundary. The local variable font and its SIL Open Font License are in `public/fonts/`.
 
-`src/index.css` owns resets and shared primitives. `src/styles/layout.css` owns navigation, containers, section headings, and footer. `src/styles/sections.css` owns section-specific layouts. Responsive boundaries are 40rem, 60rem, and 75rem; the navigation media query in `Nav.tsx` follows the 60rem boundary.
+The hero uses one CSS sky over its full width, with the landscape shown at its natural proportions. `src/assets/oman-landscape.webp` is a preview-approved adaptation of the user's business-card artwork, made with the built-in image editing tool on December 1, 2026: remove the sky and embedded logo, preserve the fort/flag/angular mountain identity, and extend the low terrain to the left. The landscape is transparent; do not flatten a separate sky into it or crop the fort. The previous decorative page mask and parallax are removed.
 
-The approved diagonal-node artwork provides a faint violet-on-white page background through a CSS luminance mask; the source geometry remains intact. Hex artwork stays within featured product cards. `useParallax` moves only the hero/contact decorative layers, updates at most once per animation frame, skips offscreen layers, and responds to reduced-motion preference changes. Text and controls remain stationary.
+## FOSS slideshow
 
-The supplied wordmark contains its own monogram. Render it intact; do not append another mark or re-typeset the text. The local Montserrat variable font and its SIL Open Font License are in `public/fonts/`. The heading weight and tracking follow the geometric typography of the reference boards; the wordmark itself is never substituted with a web font.
+PixelCraft, LibraPix, TermCraft, MovieMaker.rs, and streamdock-n3 each have their own real repository screenshot. Program icons identify the selectors; streamdock-n3 uses the existing Lucide LayoutGrid fallback because its repository has no logo asset.
 
-## Content and assets
+Automatic playback advances every seven seconds while the slideshow is visible. It pauses while a mouse hovers over it or the browser document is hidden. Keyboard focus and manual selection stop rotation; Play explicitly resumes it. Reduced motion disables automatic startup and stops playback when the preference changes. Manual selectors and previous/next controls always work. Screenshots use `object-fit: contain`; Open screenshot opens the uncropped local image at its full available size. Mobile uses compact icon selectors and controls directly below the image.
 
-Edit `src/data.ts` for services, products, studio principles, section links, and external destinations. The work showcase separates three SaaS platforms from five FOSS contributions. Each entry has a `category`; PixelCraft also has an `androidHref` for its Google Play action. The hero counts and featured SaaS links follow these groups. The contact action opens existing Linktree contact options; there is no form backend.
+All screenshot assets are local WebP files, bounded to 1440px without enlargement. Sources imported December 1, 2026:
 
-`scripts/sync-brand.mjs` copies favicon/social assets from `/brand` and generates compact WebP patterns with Sharp, preserving artwork proportions. Generated patterns live in ignored `public/brand/` and are rebuilt by dev/build. Original brand resources are untouched. Run `bun run brand:sync` independently to refresh public assets.
+| Project | Repository source |
+| --- | --- |
+| PixelCraft | [Desktop and Android composition](https://github.com/asad-albadi/PixelCraft/blob/main/shots/pixelcraft-devices-light.png) |
+| LibraPix | [Media library screenshot](https://github.com/asad-albadi/LibraPix/blob/master/assets/screenshots/librapix-centralized-ui-1080p.png) |
+| TermCraft | [Light session workspace](https://github.com/asad-albadi/TermCraft/blob/main/shots/full-hd/workspace-light.png) |
+| MovieMaker.rs | [Storyboard editor](https://github.com/asad-albadi/MovieMaker.rs/blob/main/docs/images/editor.webp) |
+| streamdock-n3 | [GTK key configuration](https://github.com/asad-albadi/streamdock-n3/blob/master/docs/screenshot-keys.png) |
 
-`index.html` contains SEO and structured data; `public/site.webmanifest` contains installed-app metadata. Preserve the custom domain in these files, `public/CNAME`, robots, and sitemap when updating branding.
+Icons come from LibraPix's `assets/logo/index/icon-256.png` on `master`, PixelCraft's `assets/pixelcraft-logo.png`, TermCraft's `assets/termcraft-logo.png`, and MovieMaker.rs's `assets/branding/app-icon.png` on `main`. Refresh descriptions and artwork against the respective repository README.
+
+## Brand assets and metadata
+
+`scripts/sync-brand.mjs` copies favicon/social exports from `/brand` to `public/` and regenerates legacy WebP pattern exports in ignored `public/brand/`. The current page does not render those patterns. Run `npm run brand:sync` independently to refresh them. Source brand resources are untouched.
+
+`index.html` owns SEO and structured data. Preserve the custom domain there and in `public/CNAME`, `public/robots.txt`, and `public/sitemap.xml`. The contact path opens Linktree; there is no form backend.
 
 ## Verification
 
 ```bash
-bun run test                    # brand asset checks
-bunx playwright install chromium # first-time browser setup
-bun run test:e2e                 # browser regression and axe accessibility checks
-bun run build                   # type checking and production output
+npm test
+npx playwright install chromium  # first-time browser setup
+npm run test:e2e
+npm run build
+TEST_PREVIEW=1 npm run test:e2e   # verify production output after build
 ```
 
-Browser checks cover skip navigation, mobile menu Escape/navigation/resize behavior, SaaS/FOSS grouping, project URLs, PixelCraft’s Android action and status, loaded assets, reduced motion, console errors, horizontal overflow, and WCAG A/AA automated checks at 320, 390, 768, 1024, 1440, and 1920px, plus 200% text enlargement and parallax/reduced-motion behavior. To run the same checks against production output, use `npm run build` followed by `TEST_PREVIEW=1 npm run test:e2e`. Automated accessibility checks supplement visual and keyboard review.
+Browser checks cover product destinations, PixelCraft Android installation, all five screenshots and program icons, selection synchronization, wrap-around, playback/pause, keyboard focus, reduced-motion preference changes, touch playback and visible results, mobile navigation, skip links, missing assets, console errors, and automated WCAG A/AA checks. Layouts are checked at 320, 390, 768, 1024, 1440, and 1920px, plus 200% text reflow. Automated checks supplement visual and keyboard review.
 
 ## Deployment
 
@@ -55,15 +70,4 @@ Browser checks cover skip navigation, mobile menu Escape/navigation/resize behav
 ./deploy.sh "your commit message"
 ```
 
-The script builds and publishes `dist/` through a git worktree to the `prod` branch, preserving `CNAME`. Running the development or verification commands does not deploy the site.
-
-## FOSS project artwork
-
-Project icons are sourced from their own repositories and kept locally for reliable loading:
-
-- LibraPix: `assets/logo/index/icon-256.png` on `master` (updated Index identity).
-- PixelCraft: `assets/pixelcraft-logo.png` on `main`.
-- TermCraft: `assets/termcraft-logo.png` on `main`.
-- MovieMaker.rs: `assets/branding/app-icon.png` on `main`.
-
-Sources: https://github.com/asad-albadi/LibraPix, https://github.com/asad-albadi/PixelCraft, https://github.com/asad-albadi/TermCraft, and https://github.com/asad-albadi/MovieMaker.rs. Imported December 1, 2026; local PNGs are bounded to 256px without enlargement. Update descriptions and artwork against each project's README when refreshing these entries.
+This script requires Bun, builds the site, and publishes `dist/` through a Git worktree to `prod`, preserving `CNAME`. Development and verification do not deploy the site.
