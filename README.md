@@ -30,11 +30,11 @@ The hero uses one CSS sky over its full width, with the landscape shown at its n
 
 ## FOSS slideshow
 
-PixelCraft, LibraPix, TermCraft, MovieMaker.rs, and streamdock-n3 each have their own real repository screenshot. Program icons identify the selectors; streamdock-n3 uses the existing Lucide LayoutGrid fallback because its repository has no logo asset.
+PixelCraft, LibraPix, TermCraft, MovieMaker.rs, NeoBrix, and streamdock-n3 each have their own real repository screenshot. Program icons identify the selectors. NeoBrix uses Lucide Blocks and streamdock-n3 uses Lucide LayoutGrid because their repositories have no standalone logo assets.
 
 Automatic playback advances every seven seconds while the slideshow is visible. It pauses while a mouse hovers over it or the browser document is hidden. Keyboard focus and manual selection stop rotation; Play explicitly resumes it. Reduced motion disables automatic startup and stops playback when the preference changes. Manual selectors and previous/next controls always work. Screenshots use `object-fit: contain`; Open screenshot opens the uncropped local image at its full available size. Mobile uses compact icon selectors and controls directly below the image.
 
-All screenshot assets are local WebP files, bounded to 1440px without enlargement. Sources imported December 1, 2026:
+All screenshot assets are local WebP files, bounded to 1440px without enlargement. Sources imported December 1, 2026, with NeoBrix added December 6, 2026:
 
 | Project | Repository source |
 | --- | --- |
@@ -42,6 +42,7 @@ All screenshot assets are local WebP files, bounded to 1440px without enlargemen
 | LibraPix | [Media library screenshot](https://github.com/asad-albadi/LibraPix/blob/master/assets/screenshots/librapix-centralized-ui-1080p.png) |
 | TermCraft | [Light session workspace](https://github.com/asad-albadi/TermCraft/blob/main/shots/full-hd/workspace-light.png) |
 | MovieMaker.rs | [Storyboard editor](https://github.com/asad-albadi/MovieMaker.rs/blob/main/docs/images/editor.webp) |
+| NeoBrix | [Dawn desktop and system control center](https://github.com/asad-albadi/NeoBrix/blob/main/docs/screenshots/control-system-dawn.png) |
 | streamdock-n3 | [GTK key configuration](https://github.com/asad-albadi/streamdock-n3/blob/master/docs/screenshot-keys.png) |
 
 Icons come from LibraPix's `assets/logo/index/icon-256.png` on `master`, PixelCraft's `assets/pixelcraft-logo.png`, TermCraft's `assets/termcraft-logo.png`, and MovieMaker.rs's `assets/branding/app-icon.png` on `main`. Refresh descriptions and artwork against the respective repository README.
@@ -62,7 +63,7 @@ npm run build
 TEST_PREVIEW=1 npm run test:e2e   # verify production output after build
 ```
 
-Browser checks cover product destinations, PixelCraft Android installation, all five screenshots and program icons, selection synchronization, wrap-around, playback/pause, keyboard focus, reduced-motion preference changes, touch playback and visible results, mobile navigation, skip links, missing assets, console errors, and automated WCAG A/AA checks. Layouts are checked at 320, 390, 768, 1024, 1440, and 1920px, plus 200% text reflow. Automated checks supplement visual and keyboard review.
+Browser checks cover product destinations, PixelCraft Android installation, all six screenshots and program icons, selection synchronization, wrap-around, playback/pause, keyboard focus, reduced-motion preference changes, touch playback and visible results, mobile navigation, skip links, missing assets, console errors, and automated WCAG A/AA checks. Layouts are checked at 320, 390, 768, 1024, 1440, and 1920px, plus 200% text reflow. Automated checks supplement visual and keyboard review.
 
 ## Deployment
 

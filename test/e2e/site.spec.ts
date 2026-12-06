@@ -44,11 +44,11 @@ test('preserves SaaS destinations and all FOSS programs with PixelCraft first', 
     await expect(saas.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) }).locator('a').first()).toHaveAttribute('href', href)
   }
   const selectors = foss.getByRole('button', { name: /^Show / })
-  await expect(selectors).toHaveCount(5)
+  await expect(selectors).toHaveCount(6)
   await expect(selectors.first()).toHaveAccessibleName('Show PixelCraft')
   const screenshot = foss.locator('figure img')
   const images = new Set<string>()
-  for (const name of ['PixelCraft', 'LibraPix', 'TermCraft', 'MovieMaker.rs', 'streamdock-n3']) {
+  for (const name of ['PixelCraft', 'LibraPix', 'TermCraft', 'MovieMaker.rs', 'NeoBrix', 'streamdock-n3']) {
     const selector = foss.getByRole('button', { name: `Show ${name}`, exact: true })
     await expect(selector.locator('img, svg')).toHaveCount(1)
     await selector.click()
@@ -60,7 +60,7 @@ test('preserves SaaS destinations and all FOSS programs with PixelCraft first', 
     await expect.poll(() => screenshot.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
     images.add((await screenshot.getAttribute('src'))!)
   }
-  expect(images.size).toBe(5)
+  expect(images.size).toBe(6)
   await foss.getByRole('button', { name: 'Show PixelCraft', exact: true }).click()
   await expect(foss.getByRole('link', { name: /Google Play/ })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=om.astralhive.pixelcraft')
   await foss.getByRole('button', { name: 'Show MovieMaker.rs', exact: true }).click()

@@ -3,6 +3,7 @@ import {
   Cog,
   Network,
   LayoutGrid,
+  Blocks,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -50,6 +51,7 @@ import librapixScreenshot from './assets/screenshots/librapix.webp'
 import termcraftScreenshot from './assets/screenshots/termcraft.webp'
 import moviemakerScreenshot from './assets/screenshots/moviemaker.webp'
 import streamdockScreenshot from './assets/screenshots/streamdock.webp'
+import neobrixScreenshot from './assets/screenshots/neobrix.webp'
 
 type ProjectBase = {
   name: string
@@ -159,6 +161,19 @@ export const projects: Project[] = [
     cta: 'View on GitHub',
     tags: ['Windows', 'Linux', 'Rust'],
     image: moviemakerLogo,
+  },
+  {
+    name: 'NeoBrix',
+    category: 'foss',
+    purpose: 'A bold Linux desktop',
+    screenshot: { src: neobrixScreenshot, alt: 'NeoBrix Linux desktop with its system control center in the dawn palette' },
+    tagline: 'A neo-brutalist desktop for Hyprland',
+    description:
+      'A complete Linux desktop built with Hyprland and Quickshell. A launcher, workspaces, notifications, and system controls share bold outlines, hard shadows, and coordinated dawn and dusk themes.',
+    href: 'https://github.com/asad-albadi/NeoBrix',
+    cta: 'View on GitHub',
+    tags: ['Linux', 'Hyprland', 'Quickshell'],
+    icon: Blocks,
   },
   {
     name: 'streamdock-n3',
