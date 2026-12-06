@@ -87,9 +87,9 @@ export const projects: Project[] = [
   {
     name: 'LifeBinder',
     category: 'saas',
-    tagline: 'Keep tasks, plans, and knowledge together',
+    tagline: 'Your tasks, schedule, and records in one workspace',
     description:
-      'One place for your tasks, agenda, Vault knowledge, workspaces, and notifications — everything that runs your day, finally together.',
+      'A shared workspace for families, friends, and teams — with tasks, a calendar, Vault notes and records, and reminders together in a calm, paper-inspired interface.',
     href: 'https://stag.lifebinder.me/',
     cta: 'Visit LifeBinder',
     tags: ['SaaS', 'Productivity'],

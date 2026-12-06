@@ -71,3 +71,7 @@ Browser checks cover product destinations, PixelCraft Android installation, all 
 ```
 
 This script requires Bun, builds the site, and publishes `dist/` through a Git worktree to `prod`, preserving `CNAME`. Development and verification do not deploy the site.
+
+## LifeBinder identity
+
+Refreshed December 6, 2026 from [LifeBinder's official symbol](https://stag.lifebinder.me/brand/lifebinder-symbol.svg). The local `src/assets/lifebinder-logo.svg` is an unchanged copy of the supplied native vector artwork: sage binder cover, dark spine, pastel tabs, and LB monogram. The SaaS entry reflects the shared-workspace positioning and paper-inspired interface described in [LifeBinder Retro](https://stag.lifebinder.me/updates/lifebinder-retro-brings-your-week-into-focus). Its destination remains `https://stag.lifebinder.me/`.

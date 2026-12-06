@@ -1,26 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
-  <title id="title">LifeBinder</title>
-  <desc id="description">A blue binder with reminder, checklist, calendar, and completion icons.</desc>
-  <rect x="15" y="8" width="84" height="112" fill="#2563eb" stroke="#050505" stroke-width="6" />
-  <path d="M15 8h84l13 13v86l-13 13H15z" fill="#3b82f6" stroke="#050505" stroke-width="6" stroke-linejoin="round" />
-  <path d="M25 18h68l9 9v74l-9 9H25z" fill="#60a5fa" opacity=".55" />
-  <path d="M94 8l18 18H94z" fill="#111827" opacity=".2" />
-  <rect x="96" y="20" width="20" height="23" fill="#ff7a1a" stroke="#050505" stroke-width="5" stroke-linejoin="round" />
-  <rect x="96" y="43" width="20" height="24" fill="#ffe03b" stroke="#050505" stroke-width="5" stroke-linejoin="round" />
-  <rect x="96" y="67" width="20" height="24" fill="#10b981" stroke="#050505" stroke-width="5" stroke-linejoin="round" />
-  <rect x="96" y="91" width="20" height="24" fill="#a855f7" stroke="#050505" stroke-width="5" stroke-linejoin="round" />
-  <rect x="35" y="28" width="57" height="72" rx="3" fill="#fffdf3" stroke="#050505" stroke-width="6" />
-  <rect x="42" y="36" width="18" height="18" rx="2" fill="#ffdd00" stroke="#050505" stroke-width="3" />
-  <path d="M51 40v11m-5 0h10" stroke="#050505" stroke-width="4" stroke-linecap="round" />
-  <rect x="67" y="36" width="18" height="18" rx="2" fill="#f9a8d4" stroke="#050505" stroke-width="3" />
-  <path d="M72 42h8m-8 6h8" stroke="#050505" stroke-width="4" stroke-linecap="round" />
-  <rect x="42" y="62" width="18" height="18" rx="2" fill="#fff7ed" stroke="#050505" stroke-width="3" />
-  <path d="M46 58v8m10-8v8M45 70h12M45 76h12" stroke="#050505" stroke-width="3" stroke-linecap="round" />
-  <rect x="67" y="62" width="18" height="18" rx="2" fill="#10b981" stroke="#050505" stroke-width="3" />
-  <path d="M71 71l4 5 8-11" fill="none" stroke="#050505" stroke-width="5" stroke-linecap="square" stroke-linejoin="round" />
-  <path d="M43 91h39" stroke="#050505" stroke-width="5" stroke-linecap="round" />
-  <circle cx="43" cy="91" r="6" fill="#050505" />
-  <circle cx="82" cy="91" r="6" fill="#050505" />
-  <path d="M10 38h18M10 81h18" stroke="#050505" stroke-width="13" stroke-linecap="round" />
-  <path d="M10 38h18M10 81h18" stroke="#fffdf3" stroke-width="5" stroke-linecap="round" />
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240">
+  <title>lifebinder-symbol.svg</title>
+  <g id="binder">
+    <path id="hard-shadow" d="M54.749 37.728 L172.355 37.728 C187.83 37.728 200.209 50.107 200.209 65.582 L200.209 186.282 C200.209 202.788 187.83 216.199 172.355 216.199 L54.749 216.199 C39.275 216.199 25.864 203.82 25.864 187.314 L25.864 66.613 C25.864 51.139 38.243 37.728 54.749 37.728 Z" fill="#242424"/>
+    <path id="lavender-tab" d="M185.766 51.139 L204.336 51.139 C215.684 51.139 222.905 58.36 222.905 69.708 L222.905 78.993 C222.905 90.341 215.684 97.562 204.336 97.562 L185.766 97.562 Z" fill="#d5c2ef" stroke="#242424" stroke-width="6.19" stroke-linejoin="round"/>
+    <path id="yellow-tab" d="M185.766 97.562 L204.336 97.562 C215.684 97.562 222.905 104.783 222.905 116.131 L222.905 125.416 C222.905 136.764 215.684 143.985 204.336 143.985 L185.766 143.985 Z" fill="#ffe29a" stroke="#242424" stroke-width="6.19" stroke-linejoin="round"/>
+    <path id="rose-tab" d="M185.766 143.985 L204.336 143.985 C215.684 143.985 222.905 151.207 222.905 162.555 L222.905 171.839 C222.905 183.187 215.684 190.409 204.336 190.409 L185.766 190.409 Z" fill="#f5b6c8" stroke="#242424" stroke-width="6.19" stroke-linejoin="round"/>
+    <path id="sage-cover" d="M46.496 27.411 L164.102 27.411 C179.577 27.411 191.956 39.791 191.956 55.265 L191.956 175.966 C191.956 192.472 179.577 205.883 164.102 205.883 L46.496 205.883 C31.022 205.883 17.611 193.504 17.611 176.998 L17.611 56.297 C17.611 40.822 29.99 27.411 46.496 27.411 Z" fill="#cde8b5"/>
+    <path id="spine" d="M46.496 27.411 L66.097 27.411 L66.097 205.883 L46.496 205.883 C31.022 205.883 17.611 193.504 17.611 176.998 L17.611 56.297 C17.611 40.822 29.99 27.411 46.496 27.411 Z" fill="#2b2634"/>
+    <line id="spine-seam" x1="66.097" y1="27.411" x2="66.097" y2="205.883" fill="none" stroke="#242424" stroke-width="5.158" stroke-linejoin="round"/>
+    <path id="cover-outline" d="M46.496 27.411 L164.102 27.411 C179.577 27.411 191.956 39.791 191.956 55.265 L191.956 175.966 C191.956 192.472 179.577 205.883 164.102 205.883 L46.496 205.883 C31.022 205.883 17.611 193.504 17.611 176.998 L17.611 56.297 C17.611 40.822 29.99 27.411 46.496 27.411 Z" fill="none" stroke="#242424" stroke-width="7.221" stroke-linejoin="round"/>
+    <circle id="ring-shadow-57" cx="46.496" cy="77.961" r="11.348" fill="#242424"/>
+    <circle id="ring-57" cx="45.465" cy="75.898" r="9.285" fill="#fff8ef"/>
+    <circle id="ring-shadow-134" cx="46.496" cy="157.397" r="11.348" fill="#242424"/>
+    <circle id="ring-134" cx="45.465" cy="155.333" r="9.285" fill="#fff8ef"/>
+    <path id="LB-monogram" d="M91.888 142.954 L91.888 94.467 C91.888 90.341 93.951 88.277 98.078 88.277 C102.204 88.277 104.268 90.341 104.268 94.467 L104.268 136.764 L137.28 136.764 C142.782 136.764 145.533 134.701 145.533 130.574 C145.533 126.448 142.782 124.384 137.28 124.384 L124.9 124.384 L124.9 127.479 C124.9 131.606 122.837 133.669 118.71 133.669 C114.584 133.669 112.521 131.606 112.521 127.479 L112.521 95.499 C112.521 90.685 114.928 88.277 119.742 88.277 L136.248 88.277 C148.628 88.277 154.818 94.467 154.818 106.847 C154.818 112.349 152.41 116.475 147.596 119.226 C154.474 121.29 157.912 125.76 157.912 132.637 C157.912 143.642 151.379 149.144 138.311 149.144 L98.078 149.144 C93.951 149.144 91.888 147.08 91.888 142.954 Z M124.9 100.657 L135.217 100.657 C140.031 100.657 142.438 102.72 142.438 106.847 C142.438 110.973 140.031 113.036 135.217 113.036 L124.9 113.036 Z" fill="#191919" fill-rule="evenodd"/>
+  </g>
 </svg>
